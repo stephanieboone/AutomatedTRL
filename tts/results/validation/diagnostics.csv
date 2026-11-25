@@ -1,0 +1,7 @@
+run,projects,answers_per_project,unreadable_rate,cut_off_rate,mean_tokens_per_answer
+qwen3-4b_think-off_summary,30,8,0.0,0.0,2.0
+qwen3-4b_think-on_summary,30,8,0.0,0.0,1025.9041666666667
+qwen3-8b_think-off_summary,30,8,0.0,0.0,2.0
+qwen3-8b_think-on_summary,30,8,0.0,0.0,1426.0291666666667
+smollm3-3b_think-off_summary,30,8,0.025,0.0,15.708333333333334
+smollm3-3b_think-on_summary,30,8,0.004166666666666667,0.004166666666666667,995.25
