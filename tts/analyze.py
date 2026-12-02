@@ -31,7 +31,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from sklearn.metrics import ConfusionMatrixDisplay  # noqa: E402
 
-from common import HERE, MODELS, OUTPUT_DIR, RESULTS_DIR, SPLITS, load_split  # noqa: E402
+from common import HERE, MODELS, OUTPUT_DIR, RESULTS_DIR, SPLITS, load_split, parse_trl  # noqa: E402
 
 K_VALUES = [1, 3, 5, 7]
 N_DRAWS = 20          # random draws per k, to average out luck
@@ -105,6 +105,8 @@ def load_runs(split, truth):
             except json.JSONDecodeError:
                 continue
             if r.get("error") is None:
+                if "text" in r:   # re-read every saved answer with the current answer reader
+                    r["pred_trl"] = parse_trl(r["text"], thinking=(r.get("thinking") == "on"))
                 recs.append(r)
         if not recs:
             continue

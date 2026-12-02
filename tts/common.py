@@ -103,6 +103,7 @@ def build_messages(project_text, guidance=DEFAULT_GUIDANCE):
 # ----------------------------------------------------------------- parsing
 _ONLY_RE = re.compile(r"^\W*(?:TRL\s*[:=\-]?\s*)?([1-9])\W*$", re.IGNORECASE)   # "5", "**5**", "TRL 5."
 _JSON_RE = re.compile(r'"trl"\s*:\s*"?([1-9])"?(?!\d)', re.IGNORECASE)            # {"trl": 5}
+_LEAD_RE = re.compile(r"^\W*(?:TRL\s*[:=\-]?\s*)?([1-9])[ \t.*]*(?:\n|$)", re.IGNORECASE)  # "7\n\nJustification: ..."
 _TRL_RE = re.compile(r"TRL\s*[:=\-]?\s*\**\s*([1-9])(?!\d)", re.IGNORECASE)       # "... TRL: 5"
 _DIGIT_RE = re.compile(r"(?<![\d.])([1-9])(?![\d.])")
 
@@ -121,8 +122,8 @@ def parse_trl(text, thinking=False):
     elif thinking:
         return None
     s = text.strip()
-    m = _ONLY_RE.match(s) or _JSON_RE.search(s)
-    if m:
+    m = _ONLY_RE.match(s) or _JSON_RE.search(s) or _LEAD_RE.match(s)
+    if m:   # a bare answer, {"trl": N}, or an answer on its own first line followed by an explanation
         return int(m.group(1))
     found = _TRL_RE.findall(s)
     if found:
