@@ -11,71 +11,85 @@ and additional project outcome details through tool calls.
 
 ## Implementation Files
 
-- classifier.py: Initial TRL classification.
-- verifier.py: Verification and revision of the initial prediction.
-- tools.py: Tool definitions and implementations.
-- trl_prompts.py: TRL definitions.
-- get_project_details.py: Retrieval of project outcomes
+All implementation files are located in the `agentic/` directory.
+
+- `classifier.py`: Initial TRL classification.
+- `verifier.py`: Verification and revision of the initial prediction.
+- `tools.py`: Tool definitions and implementations.
+- `trl_prompts.py`: TRL definitions.
+- `get_project_details.py`: Retrieval of project outcomes
   through the NASA TechPort API.
-- connectOpenAI.py: Connection to the LLM API.
-- evaluation_agentic.py: Evaluation pipeline.
-- error_analysis.py: Quantitative error analysis.
+- `connectOpenAI.py`: Connection to the LLM API.
+- `evaluation_agentic.py`: Evaluation pipeline.
+- `error_analysis.py`: Quantitative error analysis.
 
 ## Setup
 
-Run the following commands from the agentic directory:
+From the repository root, run:
 
 ```bash
+cd agentic
 pip install -r requirements.txt
 cp .env.example .env
 ```
 
-Populate the .env file with the following environment variables:
+Populate the `.env` file with the following environment variables:
 
-- OPENAI_API_KEY: LLM API key.
-- OPENAI_API_BASE_URL: LLM API endpoint.
-- OPENAI_API_MODEL: Model identifier.
-- NASA_TECHPORT_API_KEY: NASA TechPort API token.
+- `OPENAI_API_KEY`: LLM API key.
+- `OPENAI_API_BASE_URL`: https://llm-api.arc.vt.edu/api/v1
+- `OPENAI_API_MODEL`: gpt-oss-120b
+- `NASA_TECHPORT_API_KEY`: NASA TechPort API token.
 
-The experiments used an LLM hosted on Virginia Tech ARC.
-Access to a compatible endpoint supporting function calling
-is required.
+The experiments used the GPT-OSS-120B model hosted on
+Virginia Tech ARC. Access to a compatible LLM endpoint
+supporting function calling and the NASA TechPort API
+is required to run the full implementation.
 
 ## Dataset
 
-The evaluation uses the shared dataset splits located
-in ../data/splits/.
+The shared dataset splits are located in `data/splits/`.
 
-The masked project descriptions (text_masked) are used
+- `validation.jsonl`: 234 projects.
+- `test.jsonl`: 235 projects.
+
+The masked project descriptions (`text_masked`) are used
 as input, and the reference TRL labels are used for evaluation.
 
 ## Running the Evaluation
 
-From the agentic directory, run:
+From the `agentic/` directory, run:
 
 ```bash
 python evaluation_agentic.py
 ```
 
 The script evaluates the test set and saves predictions
-to results/agentic_results_new.csv.
+to `results/agentic_results_new.csv` without overwriting
+the original experimental results.
 
 To evaluate the validation set instead, change the input
-path in evaluation_agentic.py to
-../data/splits/validation.jsonl.
+path in `evaluation_agentic.py` to
+`../data/splits/validation.jsonl`.
 
 ## Experimental Results
 
-The original experimental results are included:
+The original experimental results are included in the
+`agentic/results/` directory:
 
-- results/agentic_results.csv: Validation set results.
-- results/agentic_results_test.csv: Test set results.
-- results/agentic_results_test_2.csv: Additional exploratory test run.
+- `agentic_results.csv`: Validation set results.
+- `agentic_results_test.csv`: Original test set results.
+- `agentic_results_test_2.csv`: Additional exploratory test run.
 
-Each CSV contains the project ID, reference TRL,
-classifier prediction, and verifier prediction.
+Each CSV contains the following columns:
+
+- `project_id`: NASA TechPort project ID.
+- `actual`: Reference TRL label.
+- `classifier_trl`: Initial classifier prediction.
+- `verifier_trl`: Prediction after verification.
 
 ## Error Analysis
+
+From the `agentic/` directory, run:
 
 ```bash
 python error_analysis.py
@@ -84,6 +98,28 @@ python error_analysis.py
 This script analyzes changes in prediction errors after
 verification, prediction direction, mean predicted TRLs,
 and per-TRL performance on the original test results.
+
+The saved quantitative error analysis output is available
+in `agentic/results/error_analysis_results.txt`.
+
+The error analysis can be performed using the saved results
+without access to the LLM or NASA TechPort APIs.
+
+## Experimental Logs
+
+The `logs/` directory contains:
+
+- `validation_run.txt`: Validation experiment logs.
+- `test_run.txt`: Original test experiment logs.
+- `exploratory_test_run_2.txt`: Additional exploratory experiment logs.
+- `projects_in_paper.txt`: Selected examples discussed in the paper.
+
+These logs contain saved model responses, verifier reasoning,
+and tool calls used to support the qualitative error analysis.
+
+The exploratory test run used a modified verifier prompt
+encouraging additional evidence retrieval. The current
+implementation contains the original verifier prompt.
 
 ## Limitations
 
@@ -95,21 +131,6 @@ all available outcome entries.
 
 Because the approach uses LLM inference and live API
 retrieval, repeated experiments may produce different results.
-
-## Experimental Logs
-
-The logs/ directory contains:
-
-- validation_run.txt: Validation experiment logs.
-- test_run.txt: Original test experiment logs.
-- exploratory_test_run_2.txt: Additional exploratory experiment logs.
-- projects_in_paper.txt: Selected examples discussed in the paper.
-
-The results/error_analysis_results.txt file contains
-the quantitative error analysis output.
-
-The exploratory test run used a modified verifier prompt
-encouraging additional evidence retrieval.
 
 ## AI Disclosure
 
