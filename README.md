@@ -110,3 +110,9 @@ the quantitative error analysis output.
 
 The exploratory test run used a modified verifier prompt
 encouraging additional evidence retrieval.
+
+## AI Disclosure
+
+This README was generated with the assistance of ChatGPT
+to provide clear setup instructions and documentation
+for running the implementation.
