@@ -98,7 +98,7 @@ retrieval, repeated experiments may produce different results.
 
 ## Experimental Logs
 
-The ../logs/ directory contains:
+The logs/ directory contains:
 
 - validation_run.txt: Validation experiment logs.
 - test_run.txt: Original test experiment logs.
