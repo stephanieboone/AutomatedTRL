@@ -1,0 +1,137 @@
+o/Users/gsubedi/PycharmProjects/Agentic-TRL/.venv/bin/python /Users/gsubedi/PycharmProjects/Agentic-TRL/error_analysis.py
+Improved :  70
+Worsened :  84
+Unchanged :  81
+Decreased TRL:  152
+Increased TRL:  7
+Unchanged TRL:  76
+Mean actual:  4.165957446808511
+Mean classifier:  4.412765957446808
+Mean verifier:  3.7319148936170214
+TRL :  1
+Total :  2
+Classifier accuracy :  0.0
+Verifier accuracy :  0.0
+Classifier within one :  0.0
+Verifier within one :  0.0
+Classifier f1 : 0.0
+Verifier f1 : 0.0
+TRL :  2
+Total :  19
+Classifier accuracy :  0.0
+Verifier accuracy :  0.10526315789473684
+Classifier within one :  0.15789473684210525
+Verifier within one :  0.5263157894736842
+Classifier f1 : 0.0
+Verifier f1 : 0.09090909090909091
+TRL :  3
+Total :  65
+Classifier accuracy :  0.13846153846153847
+Verifier accuracy :  0.35384615384615387
+Classifier within one :  0.6923076923076923
+Verifier within one :  0.8615384615384616
+Classifier f1 : 0.1782178217821782
+Verifier f1 : 0.3382352941176471
+TRL :  4
+Total :  67
+Classifier accuracy :  0.5223880597014925
+Verifier accuracy :  0.43283582089552236
+Classifier within one :  0.9253731343283582
+Verifier within one :  0.8656716417910447
+Classifier f1 : 0.42168674698795183
+Verifier f1 : 0.36942675159235666
+TRL :  5
+Total :  36
+Classifier accuracy :  0.4444444444444444
+Verifier accuracy :  0.2222222222222222
+Classifier within one :  0.8888888888888888
+Verifier within one :  0.6666666666666666
+Classifier f1 : 0.3137254901960784
+Verifier f1 : 0.21052631578947367
+TRL :  6
+Total :  31
+Classifier accuracy :  0.41935483870967744
+Verifier accuracy :  0.0967741935483871
+Classifier within one :  0.8387096774193549
+Verifier within one :  0.5161290322580645
+Classifier f1 : 0.4262295081967213
+Verifier f1 : 0.15
+TRL :  7
+Total :  11
+Classifier accuracy :  0.18181818181818182
+Verifier accuracy :  0.0
+Classifier within one :  0.18181818181818182
+Verifier within one :  0.09090909090909091
+Classifier f1 : 0.2857142857142857
+Verifier f1 : 0.0
+TRL :  8
+Total :  3
+Classifier accuracy :  0.0
+Verifier accuracy :  0.0
+Classifier within one :  0.0
+Verifier within one :  0.0
+Classifier f1 : 0.0
+Verifier f1 : 0.0
+TRL :  9
+Total :  1
+Classifier accuracy :  0.0
+Verifier accuracy :  0.0
+Classifier within one :  0.0
+Verifier within one :  0.0
+Classifier f1 : 0.0
+Verifier f1 : 0.0
+Changed from correct :       project_id  actual  ...  classifier_error  verifier_error
+1         88671       7  ...                 0               2
+6         91647       6  ...                 0               1
+15       102110       4  ...                 0               2
+26        12131       6  ...                 0               1
+30        94612       4  ...                 0               1
+33        17785       4  ...                 0               1
+41         8868       3  ...                 0               1
+50        23215       6  ...                 0               1
+53        89593       4  ...                 0               1
+58       112953       5  ...                 0               1
+61       102585       6  ...                 0               1
+71        94931       4  ...                 0               1
+83        23216       6  ...                 0               1
+84         9202       3  ...                 0               1
+93        93776       5  ...                 0               1
+94       117409       4  ...                 0               1
+101       94119       6  ...                 0               1
+107       71993       6  ...                 0               1
+119      106740       6  ...                 0               1
+125      105693       4  ...                 0               1
+127       10441       5  ...                 0               1
+129       95601       4  ...                 0               1
+130       10756       3  ...                 0               1
+133        9866       4  ...                 0               1
+135      113194       4  ...                 0               1
+138       95691       7  ...                 0               1
+140       33731       5  ...                 0               1
+149      146095       3  ...                 0               3
+158       33137       3  ...                 0               1
+164       17550       5  ...                 0               1
+165      125830       5  ...                 0               2
+170        9851       5  ...                 0               1
+171      113104       5  ...                 0               1
+186       16557       4  ...                 0               1
+188       33207       5  ...                 0               1
+198        8529       4  ...                 0               1
+200       33513       4  ...                 0               1
+205        8988       5  ...                 0               1
+209      125447       4  ...                 0               2
+210      102485       4  ...                 0               1
+214       16689       4  ...                 0               1
+218      103166       6  ...                 0               1
+219      157200       4  ...                 0               1
+222        8739       5  ...                 0               1
+226      154501       4  ...                 0               1
+229       94136       6  ...                 0               1
+232        8996       4  ...                 0               1
+233      125771       5  ...                 0               2
+
+[48 rows x 6 columns]
+
+Process finished with exit code 0
+
+

@@ -16,7 +16,7 @@ trl_summary = {
 
 
 # Source: Mankins, Technology Readiness Levels: A White Paper
-trl_discription = {
+trl_description = {
     1: {
         "summary": "Basic principles observed and reported",
         "discussion": """This is the lowest “level” of technology maturation. At this level, scientific research 

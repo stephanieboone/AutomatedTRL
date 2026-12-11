@@ -14,3 +14,5 @@ __pycache__/
 
 # Downloaded model files
 models/
+.idea/
+.DS_Store
