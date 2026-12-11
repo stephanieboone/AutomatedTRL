@@ -33,8 +33,8 @@ cp .env.example .env
 Populate the .env file with the following environment variables:
 
 - OPENAI_API_KEY: LLM API key.
-- OPENAI_API_BASE_URL: LLM API endpoint.
-- OPENAI_API_MODEL: Model identifier.
+- OPENAI_API_BASE_URL: [LLM API endpoint.](https://llm-api.arc.vt.edu/api/v1)
+- OPENAI_API_MODEL: gpt-oss-120b
 - NASA_TECHPORT_API_KEY: NASA TechPort API token.
 
 The experiments used an LLM hosted on Virginia Tech ARC.
